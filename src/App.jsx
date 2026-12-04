@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { supabase } from './supabase';
+import Admin from './Admin';
 import './App.css';
 
 const THEATRE_NAMES = {
@@ -8,7 +9,89 @@ const THEATRE_NAMES = {
   2: 'Srinivasa Theatre',
 };
 
-function App() {
+function CinemaAnimation() {
+  const [showAnimation, setShowAnimation] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowAnimation(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!showAnimation) return null;
+
+  const particles = [];
+
+  // POPCORN
+  for (let i = 0; i < 18; i++) {
+    const angle = (i * 137.5) * (Math.PI / 180);
+    const distance = 120 + (i % 5) * 65;
+
+    particles.push({
+      id: `popcorn-${i}`,
+      type: 'popcorn',
+      emoji: '🍿',
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      delay: (i % 5) * 0.04,
+      size: 15 + (i % 4) * 5,
+    });
+  }
+
+  // MOVIE TICKETS
+  for (let i = 0; i < 12; i++) {
+    const angle = (i * 137.5 + 30) * (Math.PI / 180);
+    const distance = 150 + (i % 4) * 70;
+
+    particles.push({
+      id: `ticket-${i}`,
+      type: 'ticket',
+      emoji: '🎟️',
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      delay: (i % 4) * 0.05,
+      size: 20,
+    });
+  }
+
+  // PAPER CONFETTI
+  for (let i = 0; i < 30; i++) {
+    const angle = (i * 137.5 + 60) * (Math.PI / 180);
+    const distance = 100 + (i % 6) * 65;
+
+    particles.push({
+      id: `paper-${i}`,
+      type: 'paper',
+      x: Math.cos(angle) * distance,
+      y: Math.sin(angle) * distance,
+      delay: (i % 6) * 0.04,
+      size: 1,
+    });
+  }
+
+  return (
+    <div className="party-animation" aria-hidden="true">
+      {particles.map((particle) => (
+        <span
+          key={particle.id}
+          className={`party-particle ${particle.type}`}
+          style={{
+            '--x': `${particle.x}px`,
+            '--y': `${particle.y}px`,
+            '--delay': `${particle.delay}s`,
+            fontSize: `${particle.size}px`,
+          }}
+        >
+          {particle.emoji || ''}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Home() {
   const [theatres, setTheatres] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -47,15 +130,14 @@ function App() {
         grouped[theatreName].push(movie);
       });
 
-      const result = Object.entries(grouped).map(
-        ([name, movies], index) => ({
+      setTheatres(
+        Object.entries(grouped).map(([name, movies], index) => ({
           id: index,
           name,
           movies,
-        })
+        }))
       );
 
-      setTheatres(result);
       setLoading(false);
     }
 
@@ -69,11 +151,15 @@ function App() {
   return (
     <div className="app">
 
+      <CinemaAnimation />
+
       {/* NAVBAR */}
       <header className="navbar">
         <a href="#" className="brand">
           <span className="brand-icon">🎬</span>
-          <span>PAKALA <b>CINEMAS</b></span>
+          <span>
+            PAKALA <b>CINEMAS</b>
+          </span>
         </a>
 
         <nav>
@@ -82,119 +168,109 @@ function App() {
           <a href="#about">ABOUT</a>
         </nav>
 
-        <a href="#theatres" className="nav-button">
-          NOW SHOWING
-        </a>
+        <div className="nav-actions">
+          <a href="#theatres" className="nav-button">
+            NOW SHOWING
+          </a>
+
+          <a href="/admin" className="admin-nav-button">
+            <span>⚙</span>
+            ADMIN PANEL
+          </a>
+        </div>
       </header>
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-glow"></div>
+        <div className="hero-content">
+          <motion.p
+            className="hero-subtitle"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            WELCOME TO YOUR LOCAL CINEMA
+          </motion.p>
 
-        <div className="particles">
-          {Array.from({ length: 25 }, (_, index) => (
-            <span
-              key={`particle-${index}`}
-              className="particle"
-              style={{
-                left: `${(index * 37) % 100}%`,
-                animationDelay: `${index * 0.3}s`,
-                animationDuration: `${6 + (index % 5)}s`,
-              }}
-            />
-          ))}
-        </div>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            PAKALA <span>CINEMAS</span>
+          </motion.h1>
 
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 35 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-        >
-          <p className="hero-small">
-            ✦ WELCOME TO THE WORLD OF ENTERTAINMENT ✦
-          </p>
-
-          <h1 className="pakala-title">PAKALA</h1>
-
-          <h2 className="cinemas-title">CINEMAS</h2>
-
-          <div className="hero-line"></div>
-
-          <p className="hero-description">
-            YOUR TOWN. YOUR THEATRES. YOUR MOVIES.
-          </p>
+          <motion.p
+            className="hero-description"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.7 }}
+          >
+            Your town. Your theatres. Your movies.
+            <br />
+            Discover what's playing in Pakala.
+          </motion.p>
 
           <motion.a
             href="#theatres"
-            className="explore-button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.96 }}
+            className="hero-button"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
           >
-            EXPLORE MOVIES ↓
+            EXPLORE MOVIES →
           </motion.a>
-        </motion.div>
-
-        <div className="scroll-indicator">
-          <span></span>
-          SCROLL TO EXPLORE
         </div>
       </section>
 
       {/* THEATRES */}
-      <main className="theatres-section" id="theatres">
-
-        <motion.div
-          className="section-heading"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <p className="section-overline">
-            NOW SHOWING IN PAKALA
+      <main id="theatres" className="main-content">
+        <div className="section-heading">
+          <p className="section-subtitle">
+            THE BIG SCREEN EXPERIENCE
           </p>
 
-          <h2>
-            OUR <span>THEATRES</span>
-          </h2>
+          <h2>NOW SHOWING</h2>
 
-          <p className="section-description">
-            Discover the latest movies playing in your town.
+          <div className="heading-line"></div>
+
+          <p>
+            Discover the latest movies playing in Pakala.
           </p>
-        </motion.div>
+        </div>
 
         {loading && (
           <div className="status-message">
             <div className="loader"></div>
-            Loading movies...
+            <p>Loading movies...</p>
           </div>
         )}
 
         {error && (
-          <p className="status-message error-message">
-            Database error: {error}
-          </p>
+          <div className="error-message">
+            Unable to load movies: {error}
+          </div>
         )}
 
         {!loading && !error && theatres.length === 0 && (
-          <p className="status-message">
-            No movies added yet. Please check back soon!
-          </p>
+          <div className="empty-message">
+            <span>🎬</span>
+            <h3>No movies available right now</h3>
+            <p>Please check again later.</p>
+          </div>
         )}
 
         <div className="theatres">
-
           {theatres.map((theatre) => (
             <motion.section
               className="theatre-card"
               key={theatre.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
             >
-
               <div className="theatre-header">
-
                 <div className="theatre-heading">
                   <span className="theatre-icon">🎥</span>
 
@@ -211,140 +287,194 @@ function App() {
                   <span></span>
                   NOW SHOWING
                 </span>
-
               </div>
 
-              <div className="movies-grid">
-
+              <div className="movie-showcase-grid">
                 {theatre.movies.map((movie, movieIndex) => (
-                  <motion.article
-                    className="movie-card"
-                    key={movie.id ?? `${theatre.id}-${movieIndex}`}
-                    whileHover={{ y: -8 }}
-                    transition={{ duration: 0.3 }}
+                  <div
+                    className="movie-showcase"
+                    key={
+                      movie.id ??
+                      `${theatre.id}-${movieIndex}`
+                    }
                   >
+                    {/* MOVIE POSTER */}
+                    <motion.article
+                      className="movie-card"
+                      whileHover={{ y: -5 }}
+                      transition={{ duration: 0.25 }}
+                    >
+                      <div className="poster-container">
+                        {movie.poster_url ? (
+                          <img
+                            src={movie.poster_url}
+                            alt={movie.movie_name || 'Movie poster'}
+                            className="movie-poster"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="movie-poster placeholder-poster">
+                            🎬
+                          </div>
+                        )}
 
-                    <div className="poster-container">
-
-                      {movie.poster_url ? (
-                        <img
-                          src={movie.poster_url}
-                          alt={movie.movie_name || 'Movie poster'}
-                          className="movie-poster"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="movie-poster placeholder-poster">
-                          🎬
+                        <div className="poster-overlay">
+                          <span>NOW SHOWING</span>
                         </div>
-                      )}
-
-                      <div className="poster-overlay">
-                        <span>NOW SHOWING</span>
                       </div>
 
-                    </div>
+                      <div className="movie-details">
+                        <h3>{movie.movie_name}</h3>
 
-                    <div className="movie-details">
+                        <p className="movie-language">
+                          🎞️ {movie.language || 'Language not specified'} Movie
+                        </p>
 
-                      <h3>{movie.movie_name}</h3>
+                        <div className="movie-divider"></div>
 
-                      <p className="movie-language">
-                        🎞️ {movie.language} Movie
+                        <h4>SHOW TIMINGS</h4>
+
+                        <div className="timings">
+                          {(movie.show_timings || '')
+                            .split(',')
+                            .filter((time) => time.trim())
+                            .map((time, index) => (
+                              <span
+                                className="time-button"
+                                key={`${movieIndex}-time-${index}`}
+                              >
+                                {time.trim()}
+                              </span>
+                            ))}
+                        </div>
+
+                        {movie.ticket_price != null && (
+                          <div className="ticket-price">
+                            <span>TICKET PRICE</span>
+                            <strong>₹{movie.ticket_price}</strong>
+                          </div>
+                        )}
+                      </div>
+                    </motion.article>
+
+                    {/* MOVIE SPOTLIGHT */}
+                    <motion.div
+                      className="movie-about"
+                      initial={{ opacity: 0, x: 25 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <p className="movie-about-label">
+                        ✦ MOVIE SPOTLIGHT
                       </p>
 
-                      <div className="movie-divider"></div>
+                      <h2>{movie.movie_name}</h2>
 
-                      <h4>SHOW TIMINGS</h4>
+                      <div className="movie-about-line"></div>
 
-                      <div className="timings">
+                      <h3>ABOUT THE MOVIE</h3>
 
-                        {(movie.show_timings || '')
-                          .split(',')
-                          .filter((time) => time.trim())
-                          .map((time, index) => (
-                            <span
-                              className="time-button"
-                              key={`${movie.id ?? movieIndex}-time-${index}`}
-                            >
-                              {time.trim()}
-                            </span>
-                          ))}
+                      <p className="movie-synopsis">
+                        {movie.description ||
+                          `Discover ${movie.movie_name}, now showing at ${theatre.name}, Pakala. Experience the magic of cinema on the big screen.`}
+                      </p>
 
+                      <div className="movie-info-grid">
+                        {movie.genre && (
+                          <div className="movie-info-item">
+                            <span>GENRE</span>
+                            <strong>{movie.genre}</strong>
+                          </div>
+                        )}
+
+                        {movie.director && (
+                          <div className="movie-info-item">
+                            <span>DIRECTOR</span>
+                            <strong>{movie.director}</strong>
+                          </div>
+                        )}
+
+                        {movie.duration && (
+                          <div className="movie-info-item">
+                            <span>DURATION</span>
+                            <strong>{movie.duration}</strong>
+                          </div>
+                        )}
+
+                        {movie.rating && (
+                          <div className="movie-info-item">
+                            <span>RATING</span>
+                            <strong>⭐ {movie.rating}</strong>
+                          </div>
+                        )}
+
+                        {movie.language && (
+                          <div className="movie-info-item">
+                            <span>LANGUAGE</span>
+                            <strong>{movie.language}</strong>
+                          </div>
+                        )}
+
+                        {movie.movie_cast && (
+                          <div className="movie-info-item cast-info">
+                            <span>CAST</span>
+                            <strong>{movie.movie_cast}</strong>
+                          </div>
+                        )}
                       </div>
 
-                      {movie.ticket_price != null && (
-                        <div className="ticket-price">
-                          <span>TICKET PRICE</span>
-                          <strong>₹{movie.ticket_price}</strong>
-                        </div>
-                      )}
-
-                    </div>
-
-                  </motion.article>
+                      <div className="movie-about-footer">
+                        🎬 NOW PLAYING AT {theatre.name.toUpperCase()}
+                      </div>
+                    </motion.div>
+                  </div>
                 ))}
-
               </div>
-
             </motion.section>
           ))}
-
         </div>
       </main>
 
       {/* ABOUT */}
-      <section className="about-section" id="about">
+      <section id="about" className="about-section">
+        <p className="section-subtitle">ABOUT US</p>
 
-        <motion.div
-          className="about-content"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <p>THE MAGIC OF CINEMA</p>
+        <h2>YOUR LOCAL CINEMA GUIDE</h2>
 
-          <h2>
-            YOUR TOWN.
-            <span> YOUR ENTERTAINMENT.</span>
-          </h2>
-
-          <p className="about-description">
-            Bringing the magic of cinema closer to you.
-            Find movies, theatres and show timings in Pakala
-            all in one place.
-          </p>
-        </motion.div>
-
+        <p>
+          Pakala Cinemas helps you discover the movies playing
+          at your local theatres. Check movie details, show timings
+          and ticket prices in one place.
+        </p>
       </section>
 
       {/* FOOTER */}
       <footer className="footer">
-
         <h2 className="footer-brand">
           🎬 PAKALA <span>CINEMAS</span>
         </h2>
 
-        <p>
-          Bringing the magic of cinema closer to you.
+        <p>Your town. Your theatres. Your movies.</p>
+
+        <div className="footer-divider"></div>
+
+        <p className="footer-credit">
+          Developed &amp; Owned by Sash
         </p>
 
-        <div className="footer-line"></div>
-
-        <small>
-          © 2026 PAKALA CINEMAS. ALL RIGHTS RESERVED.
-        </small>
-
-        <p className="owner-credit">
-          Website Owned &amp; Developed by <strong>SASH</strong>
+        <p className="footer-copyright">
+          © {new Date().getFullYear()} Pakala Cinemas. All rights reserved.
         </p>
-<p className="owner-credit">
-  Website Owned &amp; Developed by <strong>SASH</strong>
-</p>
       </footer>
-
     </div>
   );
+}
+
+function App() {
+  const isAdmin = window.location.pathname === '/admin';
+
+  return isAdmin ? <Admin /> : <Home />;
 }
 
 export default App;

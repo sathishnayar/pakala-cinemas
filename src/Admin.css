@@ -1,0 +1,299 @@
+/* =================================
+   PAKALA CINEMAS ADMIN PANEL
+================================= */
+
+.admin-login,
+.admin-dashboard {
+  min-height: 100vh;
+  width: 100%;
+  background: #050b14;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =================================
+   LOGIN PAGE
+================================= */
+
+.admin-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.admin-login-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: #101e30;
+  border: 1px solid #263b52;
+  border-radius: 16px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+.admin-login-box h1 {
+  color: #ffffff;
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.admin-subtitle {
+  color: #a8bbd0;
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.admin-login-box h2 {
+  color: #ffffff;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+.admin-login-box label,
+.admin-editor label {
+  display: block;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.admin-login-box input,
+.admin-editor input,
+.admin-editor textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: #07111f;
+  color: #ffffff;
+  border: 1px solid #354b63;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.admin-login-box input:focus,
+.admin-editor input:focus,
+.admin-editor textarea:focus {
+  border-color: #38d39f;
+}
+
+.admin-login-box input::placeholder,
+.admin-editor input::placeholder,
+.admin-editor textarea::placeholder {
+  color: #91a3b8;
+}
+
+.admin-editor textarea {
+  resize: vertical;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.admin-login-box button,
+.admin-editor button,
+.admin-header button,
+.admin-movie-list > button {
+  display: block;
+  padding: 13px 20px;
+  background: #008f5a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-login-box button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.admin-login-box button:hover,
+.admin-editor button:hover,
+.admin-header button:hover {
+  background: #00aa70;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 5%;
+  background: #101e30;
+  border-bottom: 1px solid #263b52;
+}
+
+.admin-header h1 {
+  color: #ffffff;
+  font-size: 25px;
+}
+
+.admin-header p {
+  color: #a8bbd0;
+  margin-top: 5px;
+}
+
+/* =================================
+   DASHBOARD CONTENT
+================================= */
+
+.admin-content {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 25px;
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px 5%;
+}
+
+/* =================================
+   MOVIE LIST
+================================= */
+
+.admin-movie-list,
+.admin-editor {
+  min-width: 0;
+  padding: 25px;
+  background: #101e30;
+  border: 1px solid #263b52;
+  border-radius: 12px;
+}
+
+.admin-movie-list h2,
+.admin-editor h2 {
+  color: #ffffff;
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+
+.admin-movie-list > button:not(:last-child) {
+  width: 100%;
+  margin-bottom: 12px;
+  text-align: left;
+  background: #17283c;
+  border: 1px solid #354b63;
+}
+
+.admin-movie-list > button:not(:last-child):hover,
+.admin-movie-list > button.selected-movie {
+  background: #075b43;
+  border-color: #38d39f;
+}
+
+.admin-movie-list > button strong {
+  display: block;
+  color: #ffffff;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.admin-movie-list > button span {
+  display: block;
+  color: #c4d2e1;
+  font-size: 12px;
+}
+
+.admin-movie-list > button:last-child {
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* =================================
+   MOVIE EDITOR
+================================= */
+
+.admin-editor h3 {
+  color: #38d39f;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.admin-theatre {
+  color: #a8bbd0;
+  margin-bottom: 20px;
+}
+
+.admin-editor form > button {
+  width: 100%;
+  margin-top: 25px;
+  font-size: 15px;
+}
+
+.admin-editor > p {
+  color: #c4d2e1;
+}
+
+/* =================================
+   MESSAGES
+================================= */
+
+.admin-message {
+  color: #38d39f !important;
+  background: rgba(56, 211, 159, 0.1);
+  border: 1px solid rgba(56, 211, 159, 0.3);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   TEXT VISIBILITY
+================================= */
+
+.admin-dashboard h1,
+.admin-dashboard h2,
+.admin-dashboard h3,
+.admin-dashboard p,
+.admin-dashboard span,
+.admin-dashboard label,
+.admin-dashboard strong,
+.admin-login h1,
+.admin-login h2,
+.admin-login p,
+.admin-login label {
+  color: #ffffff;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  .admin-content {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .admin-header {
+    padding: 20px;
+  }
+
+  .admin-header h1 {
+    font-size: 19px;
+  }
+
+  .admin-login-box {
+    padding: 25px;
+  }
+}
